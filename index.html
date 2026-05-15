@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorry I've Been Busy</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      max-width:550px;
+      width:90%;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation:fadeIn 1.5s ease;
+    }
+
+    h1{
+      color:#3b82f6;
+      font-size:3rem;
+      margin-bottom:20px;
+    }
+
+    p{
+      color:#444;
+      font-size:1.1rem;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    button{
+      padding:12px 28px;
+      border:none;
+      border-radius:30px;
+      background:#3b82f6;
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#2563eb;
+    }
+
+    .bubble{
+      position:absolute;
+      bottom:-50px;
+      width:20px;
+      height:20px;
+      background:rgba(255,255,255,0.5);
+      border-radius:50%;
+      animation:float 8s linear infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) scale(0);
+        opacity:0;
+      }
+      50%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>I'm Sorry 💙</h1>
+
+    <p>
+      I’m really sorry for not responding to your chats lately.
+      Things have been very busy for me recently, and I got overwhelmed.
+    </p>
+
+    <p>
+      It was never my intention to ignore you or make you feel unimportant.
+      I truly appreciate your patience and understanding im really sorry this apology is for you collen .
+    </p>
+
+    <button onclick="message()">
+      Read Message
+    </button>
+  </div>
+
+  <script>
+    function message(){
+      alert("Thank you for understanding that I've been busy. 💙 From Justin or Babi");
+    }
+
+    // Floating bubbles animation
+    function createBubble(){
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+
+      bubble.style.left = Math.random() * 100 + "vw";
+      bubble.style.width = bubble.style.height =
+        Math.random() * 25 + 10 + "px";
+
+      bubble.style.animationDuration =
+        Math.random() * 5 + 4 + "s";
+
+      document.body.appendChild(bubble);
+
+      setTimeout(() => {
+        bubble.remove();
+      }, 9000);
+    }
+
+    setInterval(createBubble, 300);
+  </script>
+
+</body>
+</html>
